@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qlienn Store - Script & Client Roblox</title>
+  <style>
+    :root {
+      --bg: #080a10;
+      --bg-glow-1: rgba(59, 130, 246, 0.16);
+      --bg-glow-2: rgba(139, 92, 246, 0.13);
+      --surface: rgba(17, 21, 34, 0.86);
+      --surface-solid: #111522;
+      --surface-2: rgba(27, 33, 52, 0.85);
+      --text: #f8fafc;
+      --subtext: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #8b5cf6;
+      --accent-hover: #2563eb;
+      --border: rgba(148, 163, 184, 0.16);
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --bg-glow-1: rgba(59, 130, 246, 0.12);
+      --bg-glow-2: rgba(139, 92, 246, 0.1);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(241, 245, 249, 0.9);
+      --text: #0f172a;
+      --subtext: #475569;
+      --border: rgba(15, 23, 42, 0.1);
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 88% 14%, var(--bg-glow-2), transparent 44%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 14px) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      height: 60px;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .menu-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .menu-btn:active {
+      transform: scale(0.94);
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 850;
+      letter-spacing: -0.4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.18s ease;
+    }
+
+    .brand:hover {
+      transform: scale(1.02);
+    }
+
+    .brand b {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand i {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--subtext);
+      font-size: 16px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-weight: 650;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.38);
+      filter: brightness(1.05);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      box-shadow: none;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-danger:hover {
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.36);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px 4px 4px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .user-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .user-pill img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .admin-tag {
+      background: rgba(59, 130, 246, 0.18);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* Sidebar Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      z-index: 60;
+      display: none;
+      opacity: 0;
+      backdrop-filter: blur(3px);
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-overlay.show {
+      display: block;
+      opacity: 1;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: -286px;
+      width: 276px;
+      height: 100%;
+      background: var(--surface-solid);
+      border-right: 1px solid var(--border);
+      z-index: 70;
+      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+    }
+
+    .drawer.open {
+      left: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .drawer-item {
+      padding: 11px 12px;
+      border-radius: 11px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .drawer-item:hover,
+    .drawer-item.active {
+      background: var(--surface-2);
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 10px 0;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    .notice-bar {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--subtext);
+      line-height: 1.55;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.35s ease both;
+    }
+
+    .notice-bar strong {
+      color: var(--text);
+    }
+
+    /* Filter Chips & Search */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      padding: 8px 15px;
+      border-radius: 99px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--subtext);
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    input,
+    select,
+    textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-size: 14px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+
+    /* Post Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(59, 130, 246, 0.55);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    .card-cover-wrap {
+      position: relative;
+      width: 100%;
+      height: 164px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .card-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-cover-img {
+      transform: scale(1.05);
+    }
+
+    .card-cover-banner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .card-cover-banner h4 {
+      font-size: 18px;
+      font-weight: 800;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-cover-banner span {
+      font-size: 12px;
+      opacity: 0.92;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .card-content {
+      padding: 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: var(--subtext);
+      border: 1px solid var(--border);
+    }
+
+    .tag.nokey {
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.32);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .tag.key {
+      color: var(--red);
+      border-color: rgba(239, 68, 68, 0.32);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 750;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--subtext);
+      line-height: 1.5;
+      margin-bottom: 14px;
+      flex: 1;
+      white-space: pre-line;
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Admin Box */
+    .admin-box {
+      display: none;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.3s ease both;
+    }
+
+    .admin-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 460px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .google-btn {
+      width: 100%;
+      background: #fff;
+      color: #1f2937;
+      border: 1px solid #d1d5db;
+      padding: 11px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .google-btn:hover {
+      background: #f9fafb;
+      transform: translateY(-1px);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--subtext);
+      margin-bottom: 5px;
+      font-weight: 650;
+    }
+
+    .img-preview-box {
+      margin-top: 8px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px dashed var(--border);
+      background: var(--surface-2);
+      display: none;
+    }
+
+    .img-preview-box.show {
+      display: block;
+      animation: fadeUp 0.2s ease both;
+    }
+
+    .img-preview-box img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hint-text {
+      font-size: 11px;
+      color: var(--subtext);
+      margin-top: 4px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 650;
+      display: none;
+      z-index: 120;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    #toast.show {
+      display: block;
+      animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-left">
+    <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
+    <div class="brand" onclick="filterTab('ALL')"><b>Q</b>lienn <i>Store</i></div>
+  </div>
+  <div class="header-right" id="authArea">
+    <button class="btn btn-ghost btn-sm" onclick="toggleTheme()">🌓</button>
+    <button class="btn btn-sm" onclick="openModal('loginModal')">Đăng nhập</button>
+  </div>
+</header>
+
+<!-- Menu trượt ngang bên trái (Sidebar) -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div class="brand"><b>Q</b>lienn <i>Store</i></div>
+    <button class="menu-btn" onclick="toggleDrawer(false)">✕</button>
+  </div>
+  <div class="drawer-item active" onclick="filterTab('ALL'); toggleDrawer(false)">🏠 Trang chủ</div>
+  <div class="drawer-item" onclick="filterTab('Script'); toggleDrawer(false)">📜 Script</div>
+  <div class="drawer-item" onclick="filterTab('Client Roblox'); toggleDrawer(false)">🎮 Client Roblox</div>
+  <div class="drawer-item" onclick="filterTab('APK App'); toggleDrawer(false)">📱 Apk App</div>
+  <div class="drawer-divider"></div>
+  <div class="drawer-item" onclick="toggleTheme()">🌓 Đổi giao diện Sáng / Tối</div>
+</aside>
+
+<div class="container">
+  <!-- Bảng điều khiển chỉ hiện khi đăng nhập đúng loquanglien20130@gmail.com -->
+  <div class="admin-box" id="adminBox">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap;">
+      <strong style="color: var(--accent); font-size: 14px;">👑 Quản Trị Viên: loquanglien20130@gmail.com</strong>
+      <span style="font-size: 12px; color: var(--subtext);" id="postCountLabel">0 bài đăng</span>
+    </div>
+    <div class="admin-actions">
+      <button class="btn" onclick="openModal('postModal')">+ Đăng Script / Ảnh / Mô tả</button>
+      <button class="btn btn-danger" onclick="deleteAllPosts()">🗑️ Xóa hết bài</button>
+    </div>
+  </div>
+
+  <!-- Thông báo lưu ý -->
+  <div class="notice-bar">
+    <strong>Lưu ý:</strong> Chỉ quản trị viên <b>Qlienn</b> mới có quyền đăng tải hoặc xóa tài nguyên. Vui lòng kiểm tra kỹ trước khi chạy script bên thứ ba.
+  </div>
+
+  <!-- Tabs lọc nhanh -->
+  <div class="filter-row">
+    <div class="chip active" data-tab="ALL" onclick="filterTab('ALL')">Tất cả</div>
+    <div class="chip" data-tab="Script" onclick="filterTab('Script')">Script</div>
+    <div class="chip" data-tab="Client Roblox" onclick="filterTab('Client Roblox')">Client Roblox</div>
+    <div class="chip" data-tab="APK App" onclick="filterTab('APK App')">Apk App</div>
+  </div>
+
+  <!-- Tìm kiếm & Thẻ game -->
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Tìm kiếm tên script, mô tả..." oninput="renderPosts()" style="flex: 2;">
+    <select id="tagFilter" onchange="renderPosts()" style="flex: 1; max-width: 165px;">
+      <option value="ALL">Tất cả thẻ</option>
+      <option value="Blox Fruits">Blox Fruits</option>
+      <option value="Grow a Garden">Grow a Garden</option>
+      <option value="Fisch">Fisch</option>
+      <option value="Khác">Khác</option>
+    </select>
+  </div>
+
+  <!-- Danh sách bài đăng -->
+  <div class="grid" id="postGrid"></div>
+</div>
+
+<!-- Modal Đăng nhập Google -->
+<div class="modal-bg" id="loginModal">
+  <div class="modal">
+    <div class="modal-top">
+      <h3>Welcome !</h3>
+      <button class="btn btn-ghost btn-sm" onclick="closeModals()">✕</button>
+    </div>
+    <p style="font-size: 13px; color: var(--subtext); margin-bottom: 16px; line-height: 1.5;">
+      Đăng nhập bằng tài khoản Google của bạn. Chỉ email quản trị viên mới được đăng hoặc xóa bài.
+    </p>
+    <button class="google-btn" onclick="signInWithGoogle()">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" alt="G">
+      Tiếp tục với Google
+    </button>
+  </div>
+</div>
+
+<!-- Modal Đăng bài (Chỉ Admin) -->
+<div class="modal-bg" id="postModal">
+  <div class="modal">
+    <div class="modal-top">
+      <h3>Đăng bài mới</h3>
+      <button class="btn btn-ghost btn-sm" onclick="closeModals()">✕</button>
+    </div>
+    <div class="field">
+      <label>Tên bài / Tên script *</label>
+      <input type="text" id="pTitle" placeholder="VD: Redz Hub Auto Farm">
+    </div>
+    <div class="field">
+      <label>Mục đăng *</label>
+      <select id="pCategory">
+        <option value="Script">Script</option>
+        <option value="Client Roblox">Client Roblox</option>
+        <option value="APK App">APK App</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Thẻ Game *</label>
+      <select id="pTag">
+        <option value="Blox Fruits">Blox Fruits</option>
+        <option value="Grow a Garden">Grow a Garden</option>
+        <option value="Fisch">Fisch</option>
+        <option value="Khác">Khác</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Hệ thống chìa khóa *</label>
+      <select id="pKey">
+        <option value="Không Key">Không Key</option>
+        <option value="Cần Key">Cần Key</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Ảnh bìa (Chọn ảnh từ máy hoặc dán link ảnh)</label>
+      <input type="file" id="pImageFile" accept="image/*" onchange="handleImageFile(event)">
+      <input type="text" id="pImage" placeholder="Hoặc dán link ảnh https://..." oninput="handleImageUrlInput()" style="margin-top: 8px;">
+      <div class="hint-text">Ảnh chọn từ máy sẽ tự nén nhẹ để lưu trực tiếp vào bài đăng.</div>
+      <div class="img-preview-box" id="imgPreviewBox">
+        <img id="imgPreviewTag" src="" alt="Xem trước ảnh">
+      </div>
+    </div>
+    <div class="field">
+      <label>Mô tả</label>
+      <textarea id="pDesc" rows="2" placeholder="Mô tả chức năng, lưu ý của script / app..."></textarea>
+    </div>
+    <div class="field">
+      <label>Script Loadstring hoặc Liên kết tải *</label>
+      <textarea id="pCode" rows="3" placeholder='loadstring(game:HttpGet("..."))()'></textarea>
+    </div>
+    <div style="display: flex; gap: 8px; justify-content: flex-end;">
+      <button class="btn btn-ghost" onclick="closeModals()">Hủy</button>
+      <button class="btn" id="submitPostBtn" onclick="submitPost()">Đăng bài</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast">Thông báo</div>
+
+<!-- Firebase SDK (Compat để chạy mượt trong 1 file HTML duy nhất) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+  const ADMIN_EMAIL = "loquanglien20130@gmail.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAouMqsLZ1mQWX0MHdqs_tHiM5WvJv7Css",
+    authDomain: "qlienn-store.firebaseapp.com",
+    projectId: "qlienn-store",
+    storageBucket: "qlienn-store.firebasestorage.app",
+    messagingSenderId: "857825896951",
+    appId: "1:857825896951:web:a84010b35c682d8f8aa6f2",
+    measurementId: "G-YPKGHMCLZF"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+
+  let currentUser = null;
+  let currentTab = "ALL";
+  let posts = [];
+  let uploadedImageDataUrl = "";
+  let toastTimer = null;
+
+  function isAdminUser() {
+    return !!(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.innerText = msg;
+    t.classList.remove("show");
+    void t.offsetWidth;
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.remove("show");
+    }, 2600);
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle("light");
+  }
+
+  function toggleDrawer(open) {
+    const drawer = document.getElementById("drawer");
+    const overlay = document.getElementById("drawerOverlay");
+    drawer.classList.toggle("open", open);
+    if (open) {
+      overlay.classList.add("show");
+    } else {
+      overlay.classList.remove("show");
+    }
+  }
+
+  function openModal(id) {
+    closeModals();
+    document.getElementById(id).classList.add("open");
+  }
+
+  function closeModals() {
+    document.querySelectorAll(".modal-bg").forEach(m => m.classList.remove("open"));
+  }
+
+  function updateImagePreview(src) {
+    const box = document.getElementById("imgPreviewBox");
+    const img = document.getElementById("imgPreviewTag");
+    if (src) {
+      img.src = src;
+      box.classList.add("show");
+    } else {
+      img.src = "";
+      box.classList.remove("show");
+    }
+  }
+
+  function handleImageUrlInput() {
+    const url = document.getElementById("pImage").value.trim();
+    if (url) {
+      uploadedImageDataUrl = "";
+      document.getElementById("pImageFile").value = "";
+      updateImagePreview(url);
+    } else if (!uploadedImageDataUrl) {
+      updateImagePreview("");
+    }
+  }
+
+  function compressImageToDataUrl(file, maxWidth = 800, quality = 0.72) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleImageFile(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      const compressed = await compressImageToDataUrl(file);
+      if (compressed.length > 750000) {
+        alert("Ảnh hơi lớn sau khi nén, thử chọn ảnh khác nhẹ hơn nhé.");
+        event.target.value = "";
+        return;
+      }
+      uploadedImageDataUrl = compressed;
+      document.getElementById("pImage").value = "";
+      updateImagePreview(uploadedImageDataUrl);
+      showToast("Đã chọn ảnh bìa!");
+    } catch (err) {
+      alert("Không đọc được file ảnh: " + err.message);
+    }
+  }
+
+  function resetPostForm() {
+    document.getElementById("pTitle").value = "";
+    document.getElementById("pImage").value = "";
+    document.getElementById("pImageFile").value = "";
+    document.getElementById("pDesc").value = "";
+    document.getElementById("pCode").value = "";
+    uploadedImageDataUrl = "";
+    updateImagePreview("");
+  }
+
+  function signInWithGoogle() {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider)
+      .then((result) => {
+        closeModals();
+        if (result.user.email && result.user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+          showToast("Chào Quản trị viên Qlienn!");
+        } else {
+          showToast("Đăng nhập thành công (Chế độ Khách)");
+        }
+      })
+      .catch((err) => {
+        alert("Lỗi đăng nhập Google: " + err.message);
+      });
+  }
+
+  function signOutUser() {
+    auth.signOut().then(() => {
+      currentUser = null;
+      updateAuthUI();
+      showToast("Đã đăng xuất");
+    });
+  }
+
+  function updateAuthUI() {
+    const authArea = document.getElementById("authArea");
+    const adminBox = document.getElementById("adminBox");
+
+    if (currentUser) {
+      const adminBadge = isAdminUser() ? `<span class="admin-tag">ADMIN</span>` : "";
+      authArea.innerHTML = `
+        <button class="btn btn-ghost btn-sm" onclick="toggleTheme()">🌓</button>
+        <div class="user-pill" onclick="if(confirm('Đăng xuất tài khoản này?')) signOutUser()">
+          <img src="${currentUser.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(currentUser.displayName || 'U')}" alt="Avatar">
+          <span>${currentUser.displayName || currentUser.email.split('@')[0]}</span>
+          ${adminBadge}
+        </div>
+      `;
+    } else {
+      authArea.innerHTML = `
+        <button class="btn btn-ghost btn-sm" onclick="toggleTheme()">🌓</button>
+        <button class="btn btn-sm" onclick="openModal('loginModal')">Đăng nhập</button>
+      `;
+    }
+
+    adminBox.style.display = isAdminUser() ? "block" : "none";
+    renderPosts();
+  }
+
+  auth.onAuthStateChanged((user) => {
+    currentUser = user;
+    updateAuthUI();
+  });
+
+  db.collection("posts").orderBy("createdAt", "desc").onSnapshot(
+    (snapshot) => {
+      posts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      renderPosts();
+    },
+    (err) => {
+      console.error("Firestore error:", err);
+      renderPosts();
+    }
+  );
+
+  function filterTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.tab === tab));
+    document.querySelectorAll(".drawer-item").forEach(item => {
+      const txt = item.innerText;
+      const match =
+        (tab === "ALL" && txt.includes("Trang chủ")) ||
+        (tab === "Script" && txt.includes("Script")) ||
+        (tab === "Client Roblox" && txt.includes("Client Roblox")) ||
+        (tab === "APK App" && txt.includes("Apk App"));
+      if (txt.includes("Trang chủ") || txt.includes("Script") || txt.includes("Client Roblox") || txt.includes("Apk App")) {
+        item.classList.toggle("active", match);
+      }
+    });
+    renderPosts();
+  }
+
+  async function submitPost() {
+    if (!isAdminUser()) {
+      alert("Chỉ loquanglien20130@gmail.com mới được đăng bài!");
+      return;
+    }
+
+    const title = document.getElementById("pTitle").value.trim();
+    const category = document.getElementById("pCategory").value;
+    const tag = document.getElementById("pTag").value;
+    const key = document.getElementById("pKey").value;
+    const imageUrl = document.getElementById("pImage").value.trim();
+    const image = uploadedImageDataUrl || imageUrl;
+    const desc = document.getElementById("pDesc").value.trim();
+    const code = document.getElementById("pCode").value.trim();
+
+    if (!title || !code) {
+      alert("Nhập đủ Tên bài và Script/Link đi mày!");
+      return;
+    }
+
+    const submitBtn = document.getElementById("submitPostBtn");
+    submitBtn.disabled = true;
+    submitBtn.innerText = "Đang đăng...";
+
+    try {
+      await db.collection("posts").add({
+        title, category, tag, key, image, desc, code,
+        createdAt: Date.now()
+      });
+      closeModals();
+      resetPostForm();
+      showToast("Đã đăng bài lên Qlienn Store!");
+    } catch (e) {
+      alert("Lỗi khi đăng bài: " + e.message);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerText = "Đăng bài";
+    }
+  }
+
+  async function deletePost(id) {
+    if (!isAdminUser()) return;
+    if (!confirm("Xóa bài này khỏi web?")) return;
+
+    try {
+      await db.collection("posts").doc(id).delete();
+      showToast("Đã xóa bài!");
+    } catch (e) {
+      alert("Lỗi khi xóa bài: " + e.message);
+    }
+  }
+
+  async function deleteAllPosts() {
+    if (!isAdminUser()) return;
+    if (!posts.length) {
+      showToast("Hiện không có bài nào để xóa.");
+      return;
+    }
+    const firstConfirm = confirm(`Xóa TẤT CẢ ${posts.length} bài đang có trên web?`);
+    if (!firstConfirm) return;
+    const secondConfirm = confirm("Chắc chắn xóa sạch toàn bộ bài đăng hiện tại không? Không hoàn tác được đâu.");
+    if (!secondConfirm) return;
+
+    try {
+      const snap = await db.collection("posts").get();
+      let batch = db.batch();
+      let opCount = 0;
+
+      for (const doc of snap.docs) {
+        batch.delete(doc.ref);
+        opCount++;
+        if (opCount === 450) {
+          await batch.commit();
+          batch = db.batch();
+          opCount = 0;
+        }
+      }
+      if (opCount > 0) {
+        await batch.commit();
+      }
+      showToast("Đã xóa sạch toàn bộ bài đăng cũ!");
+    } catch (e) {
+      alert("Lỗi khi xóa toàn bộ bài: " + e.message);
+    }
+  }
+
+  function copyCode(code) {
+    navigator.clipboard.writeText(code).then(() => {
+      showToast("Đã sao chép Script / Link!");
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderPosts() {
+    const grid = document.getElementById("postGrid");
+    const countLabel = document.getElementById("postCountLabel");
+    if (countLabel) {
+      countLabel.innerText = `${posts.length} bài đăng`;
+    }
+
+    const q = document.getElementById("searchInput").value.toLowerCase();
+    const tag = document.getElementById("tagFilter").value;
+
+    const filtered = posts.filter(p => {
+      const okTab = currentTab === "ALL" || p.category === currentTab;
+      const okTag = tag === "ALL" || p.tag === tag;
+      const okSearch = (p.title || "").toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q);
+      return okTab && okTag && okSearch;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--subtext); padding: 44px 0; animation: fadeUp 0.28s ease both;">Chưa có bài viết nào.</div>`;
+      return;
+    }
+
+    const covers = [
+      "linear-gradient(135deg, #1d4ed8, #3b82f6)",
+      "linear-gradient(135deg, #4338ca, #8b5cf6)",
+      "linear-gradient(135deg, #0f766e, #10b981)",
+      "linear-gradient(135deg, #b45309, #f59e0b)"
+    ];
+
+    grid.innerHTML = filtered.map((p, i) => {
+      const bg = covers[i % covers.length];
+      const safeTitle = escapeHtml(p.title);
+      const safeCategory = escapeHtml(p.category);
+      const safeTag = escapeHtml(p.tag);
+      const safeKey = escapeHtml(p.key);
+      const safeDesc = escapeHtml(p.desc || "Không có mô tả.");
+      const delayStyle = `animation-delay: ${Math.min(i * 45, 270)}ms;`;
+
+      const fallbackBanner = `<div class="card-cover-banner" style="background: ${bg};"><h4>${safeTag}</h4><span>${safeCategory}</span></div>`;
+      const coverHTML = p.image
+        ? `<img class="card-cover-img" src="${escapeHtml(p.image)}" alt="${safeTitle}" onerror="this.parentElement.innerHTML=${JSON.stringify(fallbackBanner)}">`
+        : fallbackBanner;
+
+      const keyClass = p.key === "Không Key" ? "nokey" : "key";
+      const delBtn = isAdminUser() ? `<button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">Xóa</button>` : "";
+
+      return `
+        <div class="card" style="${delayStyle}">
+          <div class="card-cover-wrap">${coverHTML}</div>
+          <div class="card-content">
+            <div class="tags">
+              <span class="tag">${safeCategory}</span>
+              <span class="tag">${safeTag}</span>
+              <span class="tag ${keyClass}">${safeKey}</span>
+            </div>
+            <div class="card-title">${safeTitle}</div>
+            <div class="card-desc">${safeDesc}</div>
+            <div class="card-footer">
+              <button class="btn" style="flex: 1;" onclick='copyCode(${JSON.stringify(p.code)})'>Sao chép Script / Link</button>
+              ${delBtn}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  updateAuthUI();
+</script>
+</body>
+</html>
